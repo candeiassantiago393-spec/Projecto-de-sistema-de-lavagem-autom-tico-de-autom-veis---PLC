@@ -1,53 +1,53 @@
-# Sistema de Lavagem Automática de Automóveis — PLC OMRON CPM1A
+# Sistema de Lavagem AutomÃ¡tica de AutomÃ³veis â€” PLC OMRON CPM1A
 
-Projeto escolar de automação industrial: conceção, especificação, modelação em **GRAFCET** e implementação em **Ladder** (CX-Programmer) de um sistema de lavagem automática de automóveis, controlado por um autómato programável **OMRON CPM1A**.
+Projeto escolar de automaÃ§Ã£o industrial: conceÃ§Ã£o, especificaÃ§Ã£o, modelaÃ§Ã£o em **GRAFCET** e implementaÃ§Ã£o em **Ladder** (CX-Programmer) de um sistema de lavagem automÃ¡tica de automÃ³veis, controlado por um autÃ³mato programÃ¡vel **OMRON CPM1A**.
 
 ## Enquadramento
 
-- **Escola:** Escola Secundária Emídio Navarro (Agrupamento de Escolas Emídio Navarro)
-- **Curso:** Técnico de Eletrónica, Automação e Comando — 12.º PEAC
-- **Disciplina / UFCD:** Automação — UFCD 6061 (Autómatos Programáveis: Aplicação Industrial)
+- **Escola:** Escola SecundÃ¡ria EmÃ­dio Navarro (Agrupamento de Escolas EmÃ­dio Navarro)
+- **Curso:** TÃ©cnico de EletrÃ³nica, AutomaÃ§Ã£o e Comando â€” 12.Âº PEAC
+- **Disciplina / UFCD:** AutomaÃ§Ã£o â€” UFCD 6061 (AutÃ³matos ProgramÃ¡veis: AplicaÃ§Ã£o Industrial)
 - **Professor:** Ricardo Feio
-- **Alunos:** Santiago Candeias, Ricardo Pedrosa, Ruben Pereira
-- **Ano letivo:** 2025/2026 · **Data de entrega:** 12/01/2026
+- **Alunos:** Santiago Candeias
+- **Ano letivo:** 2025/2026 Â· **Data de entrega:** 12/01/2026
 
-## Descrição geral do sistema
+## DescriÃ§Ã£o geral do sistema
 
-O sistema simula uma máquina de lavagem automática de automóveis. O PLC lê sensores de curso e de proximidade, controla os motores de movimento das escovas (horizontal/vertical) e as respetivas direções, gere a seleção e o pagamento do programa de lavagem (por moedas de 1 €/2 €) e sinaliza o estado da máquina através de duas luzes indicadoras.
+O sistema simula uma mÃ¡quina de lavagem automÃ¡tica de automÃ³veis. O PLC lÃª sensores de curso e de proximidade, controla os motores de movimento das escovas (horizontal/vertical) e as respetivas direÃ§Ãµes, gere a seleÃ§Ã£o e o pagamento do programa de lavagem (por moedas de 1 â‚¬/2 â‚¬) e sinaliza o estado da mÃ¡quina atravÃ©s de duas luzes indicadoras.
 
-**Programas de lavagem** (selecionados pelas entradas binárias I008/I009):
+**Programas de lavagem** (selecionados pelas entradas binÃ¡rias I008/I009):
 
-| Programa | Seleção (I009 I008) | Preço | Descrição |
+| Programa | SeleÃ§Ã£o (I009 I008) | PreÃ§o | DescriÃ§Ã£o |
 |---|---|---|---|
-| 1 — Simples | 0 0 | 1 € | Escovas lavam da frente para trás e regressam à posição inicial |
-| 2 — Completo | 0 1 | 2 € | Lavagem de ida e volta (frente?trás?frente) |
-| 3 — VIP | 1 1 | 3 € | Igual ao Programa 2, repetido duas vezes |
+| 1 â€” Simples | 0 0 | 1 â‚¬ | Escovas lavam da frente para trÃ¡s e regressam Ã  posiÃ§Ã£o inicial |
+| 2 â€” Completo | 0 1 | 2 â‚¬ | Lavagem de ida e volta (frente?trÃ¡s?frente) |
+| 3 â€” VIP | 1 1 | 3 â‚¬ | Igual ao Programa 2, repetido duas vezes |
 
-**Entradas (12)** — botão de arranque, paragem de emergência, 4 sensores de fim de curso (horizontal/vertical), 2 sensores de proximidade, 2 bits de seleção de programa e 2 entradas de moedas (1 €/2 €).
+**Entradas (12)** â€” botÃ£o de arranque, paragem de emergÃªncia, 4 sensores de fim de curso (horizontal/vertical), 2 sensores de proximidade, 2 bits de seleÃ§Ã£o de programa e 2 entradas de moedas (1 â‚¬/2 â‚¬).
 
-**Saídas (8)** — motores de escovas (vertical/horizontal), motores de movimento (vertical/horizontal) com as respetivas saídas de direção, luz laranja de aviso (motor em funcionamento) e luz verde de fim de ciclo.
+**SaÃ­das (8)** â€” motores de escovas (vertical/horizontal), motores de movimento (vertical/horizontal) com as respetivas saÃ­das de direÃ§Ã£o, luz laranja de aviso (motor em funcionamento) e luz verde de fim de ciclo.
 
-O GRAFCET final tem **75 etapas** (38 de funcionamento normal + 37 de segurança/emergência), incluindo lógica de reset por combinação de moedas, temporizador de segurança (3 s) e retoma do ciclo a partir do ponto de interrupção. Detalhes completos em [`docs/`](docs/).
+O GRAFCET final tem **75 etapas** (38 de funcionamento normal + 37 de seguranÃ§a/emergÃªncia), incluindo lÃ³gica de reset por combinaÃ§Ã£o de moedas, temporizador de seguranÃ§a (3 s) e retoma do ciclo a partir do ponto de interrupÃ§Ã£o. Detalhes completos em [`docs/`](docs/).
 
-## Estrutura do repositório
+## Estrutura do repositÃ³rio
 
 ```
 .
-??? docs/   ? Documentação do projeto (enunciado, especificação técnica, GRAFCET, relatório final)
+??? docs/   ? DocumentaÃ§Ã£o do projeto (enunciado, especificaÃ§Ã£o tÃ©cnica, GRAFCET, relatÃ³rio final)
 ??? plc/    ? Projeto CX-Programmer com o programa Ladder para o PLC OMRON CPM1A
 ```
 
-Cada pasta tem o seu próprio `README.md` com a descrição detalhada dos ficheiros que contém:
+Cada pasta tem o seu prÃ³prio `README.md` com a descriÃ§Ã£o detalhada dos ficheiros que contÃ©m:
 
 - [`docs/README.md`](docs/README.md)
 - [`plc/README.md`](plc/README.md)
 
 ## Estado do projeto
 
-Funcionamento normal dos 3 programas validado em contexto de aula (PLC físico + monitorização de etapas no CX-Programmer). A lógica de emergência foi implementada mas não foi validada exaustivamente em todos os cenários por limitação de tempo — ver secção "Discussão dos Resultados" do relatório final para detalhes e recomendações de trabalho futuro.
+Funcionamento normal dos 3 programas validado em contexto de aula (PLC fÃ­sico + monitorizaÃ§Ã£o de etapas no CX-Programmer). A lÃ³gica de emergÃªncia foi implementada mas nÃ£o foi validada exaustivamente em todos os cenÃ¡rios por limitaÃ§Ã£o de tempo â€” ver secÃ§Ã£o "DiscussÃ£o dos Resultados" do relatÃ³rio final para detalhes e recomendaÃ§Ãµes de trabalho futuro.
 
-## Ferramentas necessárias
+## Ferramentas necessÃ¡rias
 
 - **PLC:** OMRON CPM1A
 - **Software:** CX-Programmer (Omron), para abrir/editar os ficheiros da pasta `plc/`
-- Leitor de PDF, para consultar a documentação em `docs/`
+- Leitor de PDF, para consultar a documentaÃ§Ã£o em `docs/`
